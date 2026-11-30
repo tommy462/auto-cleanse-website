@@ -3,9 +3,9 @@ import type { AdBlueGuide } from './types';
 const guide: AdBlueGuide = {
   path: '/adblue-fault-codes/p20ee',
   kind: 'fault-code',
-  seoTitle: 'P20EE: SCR NOx Catalyst Efficiency Below Threshold | Auto-Cleanse',
+  seoTitle: 'P20EE Fault Code: Meaning, Causes and Checks | Auto-Cleanse',
   metaDescription:
-    'P20EE means the SCR catalyst is removing too little NOx. It is a result, not a part. The checks to make before buying a catalyst, and how we repair it.',
+    'P20EE fault code explained: what it means, whether you can keep driving, and the causes to rule out before paying for a new SCR catalyst or NOx sensor.',
   breadcrumb: 'Fault code P20EE',
   h1: 'P20EE fault code:',
   h1Accent: 'check before you buy a catalyst',
