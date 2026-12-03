@@ -127,6 +127,15 @@ export default function Privacy() {
             rather not hear from us and we'll stop.
           </li>
           <li>
+            <strong>Emails to businesses.</strong> We email local businesses about our trade
+            services. We use the business's name and details from public registers (Companies House
+            and the vehicle operator licence register) and a contact email address the business has
+            published itself, usually on its own website (our legitimate interest in telling
+            businesses about our services). If the address belongs to a named person, the email says
+            where we found it. We send at most three emails and stop if you reply. Every email tells
+            you how to stop them, and once you do we never email that address again.
+          </li>
+          <li>
             <strong>Job records.</strong> Details of the work we do, your vehicle, invoices and
             payments (contract, and our legal obligation to keep tax and accounting records).
           </li>
@@ -148,7 +157,7 @@ export default function Privacy() {
           <li><strong>Supabase</strong> stores our booking and job records, and some of the images and videos on our website.</li>
           <li><strong>Stripe</strong> takes deposit payments.</li>
           <li><strong>Resend</strong> sends booking confirmation emails and the technical bulletin.</li>
-          <li><strong>Google</strong> provides our appointment calendar, our website fonts and, only if you accept cookies, Google Analytics and Google Ads.</li>
+          <li><strong>Google</strong> provides our email, the list we keep of businesses we have emailed, our appointment calendar, our website fonts and, only if you accept cookies, Google Analytics and Google Ads.</li>
           {CLARITY_PROJECT_ID && <li><strong>Microsoft</strong> provides Clarity, only if you accept cookies.</li>}
           <li><strong>DVLA, DVSA and totalcarcheck.co.uk</strong> receive a registration number when you use our vehicle lookup.</li>
           <li><strong>Independent technicians in our national network.</strong> For AdBlue work outside Devon, the technician who attends gets your name, phone number, vehicle details and where the vehicle is.</li>
@@ -172,6 +181,7 @@ export default function Privacy() {
           <li><strong>Enquiries that don't become a job:</strong> up to 12 months after we last spoke, in case you come back to us, then deleted.</li>
           <li><strong>Bookings, job records and invoices:</strong> 6 years after the job, because tax and accounting law requires it.</li>
           <li><strong>Technical bulletin:</strong> until you unsubscribe. After that we keep only a note that you unsubscribed, so you aren't added again by mistake.</li>
+          <li><strong>Businesses we have emailed or written to:</strong> up to 12 months after our last contact if nothing comes of it, then deleted. If you ask us to stop, we keep only that address on a do-not-contact list, so it is never contacted again.</li>
           <li><strong>Chat messages:</strong> we don't keep them as customer records. They may stay in our providers' logs for a limited time.</li>
           <li><strong>Analytics:</strong> for the period set in our Google Analytics account, no longer than 14 months.{CLARITY_PROJECT_ID && ' Clarity recordings are kept for 30 days, with a small sample kept longer under Microsoft\'s standard settings.'}</li>
           <li><strong>Enquiry counts:</strong> 25 months, so one year can be compared with the next. They contain no personal details.</li>
