@@ -368,6 +368,29 @@ export const VEHICLE_REMAPS: VehicleRemapData[] = [
       { q: 'How does a remapped 330d compare to an M340i?', a: 'The M340i uses the petrol B58 and is a different driving experience. A remapped 330d doesn\'t match M340i power at Stage 1, but the torque delivery from the B57 diesel is extraordinary - in many real-world situations it\'s equally as fast.' },
       { q: 'What\'s the turnaround time for a 330d remap?', a: 'Including our pre-remap diagnostic check and post-remap road test, a 330d remap typically takes around 1.5–2 hours. We don\'t rush - a thorough job is more important than speed.' },
     ],
+    contentSections: [
+      {
+        heading: 'How much does a BMW 330d remap cost?',
+        paragraphs: [
+          'A Stage 1 remap on a BMW 330d is £250 at our Totnes workshop, or £270 if we come to you in Devon. That covers the diagnostic health check before anything is changed, the remap matched to your car, a backup of the original ECU file and a check after the remap is applied.',
+          'A £50 deposit secures the booking online and the balance is due on the day. Stage 2 has no fixed price: it is quoted for the car, because it depends on the hardware fitted.',
+        ],
+      },
+      {
+        heading: 'B57 or N57: which 330d do you have?',
+        paragraphs: [
+          'The G20 and G21 330d uses the 3.0 litre B57 engine, with 265bhp as standard. The F30 and F31 330d uses the N57, with 258bhp as standard. At Stage 1 the B57 typically moves to around 325bhp, with torque rising from 580Nm to 680Nm. The N57 typically moves to around 315bhp, with torque rising from 560Nm to 660Nm.',
+          'xDrive and rear-wheel-drive cars see the same gains, because the drivetrain does not change the remap. The vehicle performance lookup on this site gives typical Stage 1 figures by registration. Treat them as typical figures for that engine, not a promise for one car.',
+        ],
+      },
+      {
+        heading: 'What happens on the day',
+        paragraphs: [
+          'Allow around 1.5 to 2 hours for a 330d, including the diagnostic check beforehand and the road test afterwards. We start by checking the fault memory and live data, and we only go ahead on a healthy engine. The original file is read from your ECU and backed up before anything is changed, so the car can be returned to standard. Once the remap is applied, the fault memory is scanned again.',
+          'If the health check finds a DPF, EGR or AdBlue fault, we quote to repair that first and the remap waits until it is fixed. A Stage 1 leaves the DPF, the EGR and, where fitted, the AdBlue system in place and working. A remap is a modification, so tell your insurer, and if the car is still under warranty check the terms before you book, as a remap can affect cover.',
+        ],
+      },
+    ],
     relatedSlugs: ['bmw-320d-remap', 'bmw-x5-remap', 'bmw-520d-remap'],
     category: 'performance', fuelType: 'diesel',
   },
@@ -748,6 +771,29 @@ export const VEHICLE_REMAPS: VehicleRemapData[] = [
       { q: 'Does the Torque Vectoring system work with a remapped A45?', a: 'Yes - the 4MATIC+ Torque Vectoring rear differential continues to function as designed after remapping. If anything, the additional power makes the system\'s capabilities more apparent and engaging.' },
       { q: 'Can I have my A45 remapped in Devon?', a: 'Yes - we remap A45 AMG models at our Totnes workshop. We recommend a workshop visit for performance vehicles of this calibre to allow for a proper road test on suitable roads after the remap.' },
     ],
+    contentSections: [
+      {
+        heading: 'How much does a Mercedes A45 AMG remap cost?',
+        paragraphs: [
+          'Stage 1 on an A45 or A45 S is £250 at our Totnes workshop. Mobile remapping in Devon is £270, although for a car like this we recommend the workshop so it can be road tested properly afterwards. Included in the price: a diagnostic health check before the ECU is touched, a file matched to your car, a backup of your original file and a check once the remap is in place.',
+          'You can book online with a £50 deposit and pay the balance on the day. Stage 2 is priced for the individual car, as the cost depends on what hardware has been fitted.',
+        ],
+      },
+      {
+        heading: 'A45 or A45 S: the two M139 versions',
+        paragraphs: [
+          'Both W177 cars use the 2.0 litre turbocharged M139 engine. The A45 makes 387bhp and 480Nm as standard, and typically reaches around 450bhp and 550Nm at Stage 1. The A45 S starts at 421bhp and 500Nm, and typically reaches around 485bhp and 580Nm. Neither needs hardware changes at Stage 1.',
+          'Stage 2 on the A45 S needs an uprated intercooler and exhaust work first, and at that level the gearbox and drivetrain become the limit. For a road car, Stage 1 is the sensible place to stop.',
+        ],
+      },
+      {
+        heading: 'Fuel, previous tuning and the checks we run',
+        paragraphs: [
+          'Petrol remaps are more sensitive to fuel grade than diesel ones. A calibration is specified against a particular fuel quality, and on a lower grade the engine will normally pull ignition timing back, which costs performance.',
+          'Tell us about any earlier remap or changes to the intake, intercooler or exhaust. A car that has been tuned before no longer holds the factory file, and that can change the job. Every remap has a diagnostic check before and after, and we only go ahead on a healthy engine. A remap is a modification: declare it to your insurer, and check your warranty terms first if the car is still covered.',
+        ],
+      },
+    ],
     relatedSlugs: ['mercedes-a35-remap', 'mercedes-c63-remap', 'audi-rs3-remap'],
     category: 'performance', fuelType: 'petrol',
   },
@@ -974,6 +1020,29 @@ export const VEHICLE_REMAPS: VehicleRemapData[] = [
       { q: 'Does remapping affect the MOT emissions test?', a: 'No, a Stage 1 remap maintains all factory emissions equipment (like the DPF) and will pass a standard MOT without issue.' },
       { q: 'Is it worth remapping the 170bhp model?', a: 'Yes, while the jump isn\'t as large as the 105bhp model, taking it to 210bhp adds significant torque that makes overtaking and towing much more effortless.' },
       { q: 'Do you offer mobile remapping for Transit Customs?', a: 'Yes, our mobile service covers all of Devon, meaning we can tune your van at your home or workplace.' }
+    ],
+    contentSections: [
+      {
+        heading: 'How much does a Ford Transit Custom remap cost?',
+        paragraphs: [
+          'A Stage 1 remap on a Transit Custom is £250 at our Totnes workshop or £270 mobile, at your home or workplace in Devon. Both prices include the diagnostic health check, the remap matched to your van, a backup of the original ECU file and a check afterwards.',
+          'Book online with a £50 deposit to hold the slot, with the balance paid on the day. If the van has been remapped before, say so when you ask, as it can change the job.',
+        ],
+      },
+      {
+        heading: '105, 130 or 170: which EcoBlue do you have?',
+        paragraphs: [
+          'The 2.0 EcoBlue comes in three outputs on the Transit Custom, and the starting point decides the gain. The 105 typically goes from 105bhp and 360Nm to around 180bhp and 440Nm. The 130 goes from 130bhp and 385Nm to around 180bhp and 450Nm. The 170 goes from 170bhp and 405Nm to around 210bhp and 480Nm.',
+          'The lower outputs gain the most because Ford limits them in software. If you are not sure which version you have, the vehicle performance lookup on this site gives typical Stage 1 figures by registration. They are typical figures for the engine, not a promise for one van.',
+        ],
+      },
+      {
+        heading: 'Mobile visits, the health check and your DPF',
+        paragraphs: [
+          'A mobile remap uses the same OBD and bench equipment as the workshop, so the van can be done at your home or workplace without a trip to Totnes. A remap typically takes 1 to 2 hours. A minority of ECUs have to come out of the vehicle to be programmed, which takes longer, so ask when you book whether yours is a mobile or a workshop job.',
+          'Before the remap we check the fault memory and live data. If that finds a DPF, EGR or AdBlue fault, we quote to repair it first, and the remap waits until it is fixed. Stage 1 keeps all the factory emissions equipment in place, including the DPF. A remap is a modification, so make sure your van insurer knows about it.',
+        ],
+      },
     ],
     relatedSlugs: ['ford-transit-remap', 'vw-transporter-remap', 'vauxhall-vivaro-remap'],
     category: 'commercial', fuelType: 'diesel'
