@@ -27,6 +27,9 @@ export default defineConfig(({ mode }) => {
     define: {
       __BLOG_BUILD_DATE__: JSON.stringify(process.env.BLOG_BUILD_DATE || ukToday()),
       __BLOG_SHOW_SCHEDULED__: JSON.stringify(process.env.BLOG_SHOW_SCHEDULED === '1'),
+      // When this build ran, in ms. Dated promotions (src/lib/use-christmas-offer.ts) use it so the
+      // first client render matches the prerendered HTML. BUILD_TIME_MS overrides it for testing.
+      __BUILD_TIME_MS__: JSON.stringify(Number(process.env.BUILD_TIME_MS) || Date.now()),
     },
     plugins: [
       react(),

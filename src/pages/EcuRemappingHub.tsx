@@ -7,6 +7,7 @@ import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import MagneticButton from '../components/MagneticButton';
 import Breadcrumbs from '../components/Breadcrumbs';
+import ChristmasOfferStrip from '../components/ChristmasOfferStrip';
 import RemapPortfolio from '../components/RemapPortfolio';
 import Reviews from '../components/Reviews';
 import LatestPosts from '../components/LatestPosts';
@@ -66,6 +67,8 @@ const EcuRemappingHub = () => {
         <Breadcrumbs items={[
           { name: 'ECU Remapping' }
         ]} />
+
+        <ChristmasOfferStrip slot="ecu_remapping" className="mb-8 md:mb-12" />
 
         <div className="text-center mb-12 md:mb-20 reveal-container">
           <div className="text-xs font-mono text-[#FF7A00] tracking-widest uppercase mb-4 reveal-item">Performance & Economy</div>

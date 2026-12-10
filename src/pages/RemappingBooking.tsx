@@ -9,8 +9,9 @@ import SEO from '../components/SEO';
 import { BOOKING_CONFIG, REMAP_SERVICES, REMAP_OPTIONS, BASE_PRICES, type RemapServiceValue } from '../config/booking';
 import { DEPOSIT_NOTICE_HOURS, TERMS_VERSION } from '../data/legal';
 import { attributionFields } from '../lib/attribution';
-import { trackBookingSubmit } from '../lib/tracking';
+import { trackBookingSubmit, trackEvent } from '../lib/tracking';
 import { CHRISTMAS_OFFER, isChristmasOfferLive } from '../config/christmas-offer';
+import { HIDE_WHEN_OFFER_OVER, useChristmasOfferLive } from '../lib/use-christmas-offer';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -298,6 +299,9 @@ export default function RemappingBooking() {
   // Christmas offer: on when the page is opened as /remapping-booking?offer=christmas
   // while the offer runs. Set after mount, so the prerendered HTML (no offer) hydrates cleanly.
   const [offer, setOffer] = useState(false);
+  // While the offer runs, a visitor who came here another way (site menu, a remap page) is
+  // shown it and can switch to the offer price with one tap.
+  const offerLive = useChristmasOfferLive();
 
   const topRef = useRef<HTMLDivElement>(null);
 
@@ -372,6 +376,20 @@ export default function RemappingBooking() {
       setCurrentCard('location');
     }
   }, []);
+
+  const applyOffer = () => {
+    setOffer(true);
+    trackEvent('select_promotion', {
+      promotion_id: CHRISTMAS_OFFER.id,
+      promotion_name: 'Christmas Stage 1 remap offer',
+      creative_slot: 'booking_form',
+    });
+    // Nothing picked yet: choose Stage 1 and move on, as the offer page's Book button does.
+    if (!form.serviceType) {
+      update({ serviceType: 'stage-1' });
+      setCurrentCard('location');
+    }
+  };
 
   // The banner appearing cancels the smooth scroll-to-top of an in-app link from the
   // offer page, which left visitors at the foot of the form, so jump to the top once it shows.
@@ -898,6 +916,27 @@ export default function RemappingBooking() {
           className="inline-flex items-center gap-2 text-white/30 hover:text-[#FF7A00] transition-colors text-sm font-medium mb-6">
           <ArrowLeft size={14} /> Back to Remapping
         </Link>
+
+        {offerLive && !offer && (
+          <div data-lastmod-skip="true" className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 mb-4">
+            <div className="flex items-start gap-3">
+              <Gift size={18} className="text-[#FF7A00] shrink-0 mt-0.5" aria-hidden="true" />
+              <p className="text-white/75 text-sm leading-snug">
+                <span className="text-white font-bold">Christmas offer:</span> Stage 1 is £{CHRISTMAS_OFFER.workshopPrice} at
+                our Totnes workshop, or £{CHRISTMAS_OFFER.mobilePrice} mobile within {CHRISTMAS_OFFER.mobileRadiusMiles} miles,
+                until {CHRISTMAS_OFFER.endsDisplay}.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={applyOffer}
+              className="mt-3 w-full min-h-[44px] rounded-xl border border-[#FF7A00]/40 bg-[#FF7A00]/10 px-4 py-2.5 text-sm font-bold text-[#FF7A00] transition-colors hover:bg-[#FF7A00]/20"
+            >
+              Use the Christmas price
+            </button>
+            <script dangerouslySetInnerHTML={{ __html: HIDE_WHEN_OFFER_OVER }} />
+          </div>
+        )}
 
         {offer && (
           <div className="flex items-start gap-3 rounded-2xl border border-[#FF7A00]/30 bg-[#FF7A00]/[0.07] px-4 py-3 mb-4">

@@ -1,5 +1,6 @@
 ﻿import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
+import ChristmasOfferStrip from '../components/ChristmasOfferStrip';
 import { Phone, Truck, Clock, Shield, Settings, Wrench, Zap, ArrowRight, Microscope } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -407,7 +408,12 @@ const Home = () => {
         {/* Tint overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-[#0A0A0A]"></div>
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-stretch gap-4 lg:gap-6 py-20 pt-28 lg:py-28 lg:min-h-[90vh] hero-content">
+        {/* The top padding sits on this wrapper, so the hero is laid out the same whether or not the offer strip shows. */}
+        <div className="relative z-10 pt-28 hero-content">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <ChristmasOfferStrip slot="home" className="mb-4 lg:mb-6" />
+          </div>
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-stretch gap-4 lg:gap-6 pb-20 lg:pb-28 lg:min-h-[calc(90vh-7rem)]">
 
           {/* Left Panel - DPF Cleaning */}
           <div className="flex-1 flex flex-col justify-center p-6 sm:p-8 lg:p-14 rounded-3xl bg-black/50 border border-white/10 backdrop-blur-sm">
@@ -464,6 +470,7 @@ const Home = () => {
             </div>
           </div>
 
+        </div>
         </div>
       </section>
 

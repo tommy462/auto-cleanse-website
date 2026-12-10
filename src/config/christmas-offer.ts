@@ -8,6 +8,9 @@
 //   head script redirects from that moment, and the booking form and
 //   /api/create-checkout stop applying the offer price. The next build after
 //   that (the Monday blog rebuild) leaves the page out of the sitemap.
+// - The offer strip on the home page and /ecu-remapping (ChristmasOfferStrip.tsx) and the
+//   "Use the Christmas price" notice on the booking form follow the same switch and end
+//   time (src/lib/use-christmas-offer.ts), so they vanish by themselves too.
 // - After the campaign, add a 301 from `path` to `redirectTo` in vercel.json.
 // '.js' because /api/create-checkout imports this file too (Node ESM needs the extension).
 import { BASE_PRICES } from './booking.js';
