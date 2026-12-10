@@ -22,6 +22,8 @@ import DPFCleaningNewtonAbbot from '../pages/DPFCleaningNewtonAbbot';
 import DPFDiagnosticsDevon from '../pages/DPFDiagnosticsDevon';
 import BlockedDPFCleaningDevon from '../pages/BlockedDPFCleaningDevon';
 import AdBlueRepairDevon from '../pages/AdBlueRepairDevon';
+import ChristmasRemapOffer from '../pages/ChristmasRemapOffer';
+import { CHRISTMAS_OFFER } from '../config/christmas-offer';
 import BlogIndex from '../pages/BlogIndex';
 import BlogPost from '../pages/BlogPost';
 import RemappingBooking from '../pages/RemappingBooking';
@@ -117,6 +119,8 @@ export default function PageTransition() {
                     <Route path="/dpf-diagnostics-devon" element={<DPFDiagnosticsDevon />} />
                     <Route path="/blocked-dpf-cleaning-devon" element={<BlockedDPFCleaningDevon />} />
                     <Route path="/adblue-repair-devon" element={<AdBlueRepairDevon />} />
+                    {/* Google Ads Christmas offer (not in the nav; switch-off in src/config/christmas-offer.ts) */}
+                    <Route path={CHRISTMAS_OFFER.path} element={<ChristmasRemapOffer />} />
                     {/* National AdBlue guides (data in src/data/adblue-guides) */}
                     {ADBLUE_GUIDES.map((g) => (
                         <Route key={g.path} path={g.path} element={<AdBlueGuide guide={g} />} />

@@ -10,6 +10,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import Stripe from 'stripe';
 import { BOOKING_CONFIG, REMAP_OPTIONS, REMAP_SERVICES } from '../src/config/booking.js';
+import { CHRISTMAS_OFFER, isChristmasOfferLive } from '../src/config/christmas-offer.js';
 import { APPOINTMENT_DURATION_MIN, isSlotAvailable, isValidDateString, londonToIso } from '../src/server/availability.js';
 import type { BookingMetadata } from '../src/server/bookingProcessing.js';
 
@@ -63,6 +64,22 @@ interface BookingPayload {
   slotDisplay?: string;
   termsAccepted?: boolean;
   termsVersion?: string;
+  /** Christmas offer id, sent by the booking form when opened from the offer page. */
+  offer?: string;
+}
+
+// A checkout started just before the offer ends can still be paid for: Stripe
+// gives the customer 30 minutes, so the offer is honoured that long afterwards.
+const OFFER_CHECKOUT_GRACE_MS = 30 * 60_000;
+
+// The offer is only recorded when it is genuinely running and the service is Stage 1,
+// so a stale tab or a hand-made request can't label a booking with it.
+function offerLabel(body: BookingPayload): string {
+  return body.offer === CHRISTMAS_OFFER.id &&
+    body.serviceType === 'stage-1' &&
+    isChristmasOfferLive(Date.now() - OFFER_CHECKOUT_GRACE_MS)
+    ? ' (Christmas offer)'
+    : '';
 }
 
 function generateBookingRef(): string {
@@ -148,7 +165,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const bookingRef = generateBookingRef();
   const siteUrl = siteUrlFor(req);
-  const label = serviceLabel(body.serviceType, body.serviceLabel);
+  // "Stage 1 Remap (Christmas offer)" flows to Stripe, the dashboard job and both emails.
+  const label = serviceLabel(body.serviceType, body.serviceLabel) + offerLabel(body);
   const slotStart = londonToIso(body.jobDate, body.jobTime);
   const slotEnd = new Date(new Date(slotStart).getTime() + APPOINTMENT_DURATION_MIN * 60_000).toISOString();
   const slotDisplay = body.slotDisplay || new Intl.DateTimeFormat('en-GB', {

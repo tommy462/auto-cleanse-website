@@ -53,3 +53,10 @@ export const GOOGLE_ADS_ID = 'AW-17928380785';
 export const LEAD_CONVERSION_LABEL = '';
 // "Click to call" (Phone call lead): fires when a visitor taps any tel: link.
 export const CALL_CONVERSION_LABEL = 'iARjCKf42ZwdEPHC9eRC';
+// WhatsApp tap: fires when a visitor taps any wa.me link (GA4 event contact_click,
+// method whatsapp). Blank until a "WhatsApp click" conversion is made in Google Ads.
+export const WHATSAPP_CONVERSION_LABEL = '';
+// Remap booking form submitted: fires when a visitor presses the deposit button
+// on /remapping-booking (GA4 event begin_checkout), just before Stripe opens.
+// Blank until a "Remap booking" conversion is made in Google Ads.
+export const BOOKING_CONVERSION_LABEL = '';

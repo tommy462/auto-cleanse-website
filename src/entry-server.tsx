@@ -11,6 +11,7 @@ import { ADBLUE_GUIDES } from './data/adblue-guides';
 import townsData from './data/adblue-towns/towns.json';
 import { TownDataContext, TOWNS_PATH, townPath, type TownData, type TownStore } from './lib/town-data';
 import remapTownsData from './data/remap-towns/towns.json';
+import { CHRISTMAS_OFFER, isChristmasOfferLive } from './config/christmas-offer';
 import { RemapTownDataContext, REMAP_TOWNS_PATH, remapTownPath, type RemapTownData, type RemapTownStore } from './lib/remap-town-data';
 
 // AdBlue town pages go live in waves. Raise this to publish the next wave.
@@ -126,6 +127,7 @@ const STATIC_ROUTES = [
   '/dpf-diagnostics-devon',
   '/blocked-dpf-cleaning-devon',
   '/adblue-repair-devon',
+  CHRISTMAS_OFFER.path,
   '/ecu-remapping',
   '/ecu-remapping-locations',
   '/ecu-cloning',
@@ -155,6 +157,9 @@ export const utilityRoutes: string[] = [
   '/booking-cancel',
   '/diagnostic-matcher',
   '/debug/dvla',
+  // The Christmas offer page leaves the sitemap once the offer is over (it is
+  // still built, as a noindex page that sends visitors to the remap hub).
+  ...(isChristmasOfferLive() ? [] : [CHRISTMAS_OFFER.path]),
 ];
 
 // Published AdBlue town pages. Also written to their own sitemap

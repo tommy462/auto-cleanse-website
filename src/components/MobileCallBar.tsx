@@ -1,8 +1,9 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Phone, Mail, MessageCircle } from 'lucide-react';
+import { Phone, Mail, MessageCircle, CalendarCheck } from 'lucide-react';
 import { trackEvent } from '../lib/tracking';
 import { DPF_FITTED_WHATSAPP } from '../data/dpf-fitting';
 import { useNationalPage } from '../lib/use-national-page';
+import { CHRISTMAS_OFFER, CHRISTMAS_BOOKING_URL } from '../config/christmas-offer';
 
 // Pre-filled so the first message already carries what we need to quote.
 const WHATSAPP_HREF = `https://wa.me/447823649190?text=${encodeURIComponent('Hi Auto-Cleanse, I need a quote. Reg: . Postcode: . What\'s the problem: ')}`;
@@ -35,6 +36,8 @@ export default function MobileCallBar() {
   if (pathname.startsWith('/trade-invite/')) return null;
 
   const override = CTA_OVERRIDES[pathname.replace(/\/+$/, '') || '/'];
+  // The Christmas offer page swaps "Enquire" for its own Book button.
+  const offerPage = CHRISTMAS_OFFER.enabled && pathname.replace(/\/+$/, '') === CHRISTMAS_OFFER.path;
 
   return (
     <>
@@ -93,7 +96,18 @@ export default function MobileCallBar() {
             </a>
             {/* AdBlue pages have their own enquiry form, which tags the town or
                 topic, so Enquire jumps to it instead of the generic contact page. */}
-            {hasEnquiryForm ? (
+            {offerPage ? (
+              <Link
+                to={CHRISTMAS_BOOKING_URL}
+                className="flex-1 flex flex-col items-center justify-center py-2 min-h-[56px] bg-[#0A0A0A] text-white font-bold text-sm leading-tight hover:text-[#FF7A00] transition-colors"
+                aria-label={`Book a Stage 1 remap for £${CHRISTMAS_OFFER.workshopPrice}, offer ends ${CHRISTMAS_OFFER.endsDisplay}`}
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <CalendarCheck size={17} className="text-[#FF7A00]" /> Book £{CHRISTMAS_OFFER.workshopPrice}
+                </span>
+                <span className="text-[10px] font-semibold text-[#FF7A00] mt-0.5">Ends {CHRISTMAS_OFFER.endsShort}</span>
+              </Link>
+            ) : hasEnquiryForm ? (
               <a
                 href="#enquiry"
                 className="flex-1 flex items-center justify-center gap-2 py-3.5 min-h-[56px] bg-[#0A0A0A] text-white font-bold text-sm hover:text-[#FF7A00] transition-colors"

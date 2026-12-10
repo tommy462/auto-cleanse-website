@@ -3,13 +3,14 @@ import { Link } from 'react-router-dom';
 import {
   ArrowLeft, MapPin, Wrench,
   Phone, Zap, Loader2, AlertTriangle, CalendarOff,
-  ChevronLeft, ChevronRight, Calendar, ArrowRight,
+  ChevronLeft, ChevronRight, Calendar, ArrowRight, Gift,
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import { BOOKING_CONFIG, REMAP_SERVICES, REMAP_OPTIONS, BASE_PRICES, type RemapServiceValue } from '../config/booking';
 import { DEPOSIT_NOTICE_HOURS, TERMS_VERSION } from '../data/legal';
 import { attributionFields } from '../lib/attribution';
-import { trackEvent } from '../lib/tracking';
+import { trackBookingSubmit } from '../lib/tracking';
+import { CHRISTMAS_OFFER, isChristmasOfferLive } from '../config/christmas-offer';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -53,6 +54,8 @@ export interface PendingBooking {
   /** Ticked "I agree to the terms" box, which is also the request to do the work inside the 14-day cancellation period. */
   termsAccepted: boolean;
   termsVersion: string;
+  /** Christmas offer id when the booking was made from the offer page (the server re-checks it). */
+  offer?: string;
 }
 
 type CardId =
@@ -97,9 +100,14 @@ const getServiceLabel = (v: string) =>
 const getFirstFreeOption = (opts: string[]) =>
   opts.find((v) => { const o = REMAP_OPTIONS.find((x) => x.value === v); return o && o.extraCost < 36; }) ?? null;
 
-function calcQuotedPrice(serviceType: string, bookingType: string, opts: string[], dateStr?: string | null): number {
+// The Christmas offer only changes the Stage 1 base price (src/config/christmas-offer.ts).
+const offerApplies = (offer: boolean, serviceType: string) => offer && serviceType === 'stage-1';
+
+function calcQuotedPrice(serviceType: string, bookingType: string, opts: string[], dateStr?: string | null, offer = false): number {
   if (!serviceType || !bookingType) return 0;
-  const prices = BASE_PRICES[serviceType as RemapServiceValue];
+  const prices = offerApplies(offer, serviceType)
+    ? { workshop: CHRISTMAS_OFFER.workshopPrice, mobile: CHRISTMAS_OFFER.mobilePrice }
+    : BASE_PRICES[serviceType as RemapServiceValue];
   if (!prices) return 0;
   const base = bookingType === 'mobile' ? prices.mobile : prices.workshop;
   const freeVal = getFirstFreeOption(opts);
@@ -108,11 +116,11 @@ function calcQuotedPrice(serviceType: string, bookingType: string, opts: string[
   return base + addons + surcharge;
 }
 
-function formatPrice(serviceType: string, bookingType: string, opts: string[], dateStr?: string | null): string | null {
+function formatPrice(serviceType: string, bookingType: string, opts: string[], dateStr?: string | null, offer = false): string | null {
   if (!serviceType || !bookingType || serviceType === 'not-sure') return null;
   const prices = BASE_PRICES[serviceType as RemapServiceValue];
   if (!prices) return null;
-  const total = calcQuotedPrice(serviceType, bookingType, opts, dateStr);
+  const total = calcQuotedPrice(serviceType, bookingType, opts, dateStr, offer);
   return `${prices.fromPrice ? 'from ' : ''}£${total}`;
 }
 
@@ -287,9 +295,17 @@ export default function RemappingBooking() {
   const [payError, setPayError]     = useState<string | null>(null);
   const [termsAccepted, setTermsAccepted] = useState(false);
 
+  // Christmas offer: on when the page is opened as /remapping-booking?offer=christmas
+  // while the offer runs. Set after mount, so the prerendered HTML (no offer) hydrates cleanly.
+  const [offer, setOffer] = useState(false);
+
   const topRef = useRef<HTMLDivElement>(null);
 
   const update = (u: Partial<BookingForm>) => setForm(f => ({ ...f, ...u }));
+
+  // The offer price applies to Stage 1 only; other services keep their usual price.
+  const offerOn = offerApplies(offer, form.serviceType);
+  const priceText = formatPrice(form.serviceType, form.bookingType, form.selectedOptions, selectedDate, offerOn);
 
   // ── Sequence ────────────────────────────────────────────────────────────────
 
@@ -347,6 +363,22 @@ export default function RemappingBooking() {
 
   // ── Effects ─────────────────────────────────────────────────────────────────
 
+  // Arriving from the Christmas offer page: Stage 1 is chosen already, so start at workshop/mobile.
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    if (p.get('offer') === CHRISTMAS_OFFER.bookingParam && isChristmasOfferLive()) {
+      setOffer(true);
+      setForm(f => ({ ...f, serviceType: f.serviceType || 'stage-1' }));
+      setCurrentCard('location');
+    }
+  }, []);
+
+  // The banner appearing cancels the smooth scroll-to-top of an in-app link from the
+  // offer page, which left visitors at the foot of the form, so jump to the top once it shows.
+  useEffect(() => {
+    if (offer) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [offer]);
+
   // Fetch blocked dates
   useEffect(() => {
     fetch('/api/blocked-dates')
@@ -387,10 +419,11 @@ export default function RemappingBooking() {
       address: form.bookingType === 'mobile' ? buildAddress(form) : null,
       postcode: form.bookingType === 'mobile' ? form.postcode : null,
       selectedOptions: form.selectedOptions,
-      quotedPrice: calcQuotedPrice(form.serviceType, form.bookingType, form.selectedOptions, selectedDate),
+      quotedPrice: calcQuotedPrice(form.serviceType, form.bookingType, form.selectedOptions, selectedDate, offerOn),
       jobDate: selectedDate, jobTime: selectedTime,
       slotDisplay: formatSlotDisplay(selectedDate, selectedTime),
       termsAccepted, termsVersion: TERMS_VERSION,
+      ...(offerOn ? { offer: CHRISTMAS_OFFER.id } : {}),
     };
   }
 
@@ -402,7 +435,7 @@ export default function RemappingBooking() {
     try {
       // Which page and traffic source led to this booking (no personal data; empty if cookies were rejected).
       const a = attributionFields();
-      trackEvent('begin_checkout', { currency: 'GBP', value: BOOKING_CONFIG.depositAmountPence / 100, service: pending.serviceType });
+      trackBookingSubmit({ value: BOOKING_CONFIG.depositAmountPence / 100, service: pending.serviceType, ...(pending.offer ? { offer: pending.offer } : {}) });
       const res = await fetch('/api/create-checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -474,6 +507,11 @@ export default function RemappingBooking() {
                     <div className="flex-1 min-w-0">
                       <div className={`font-bold text-sm ${sel ? 'text-[#FF7A00]' : 'text-white'}`}>{s.label}</div>
                       <div className="text-white/40 text-xs mt-0.5 leading-snug">{s.description}</div>
+                      {offer && s.value === 'stage-1' && (
+                        <div className="text-[#FF7A00] text-xs font-bold mt-1">
+                          Christmas offer: £{CHRISTMAS_OFFER.workshopPrice} workshop, £{CHRISTMAS_OFFER.mobilePrice} mobile
+                        </div>
+                      )}
                     </div>
                     {sel && <ChevronRight size={16} className="text-[#FF7A00] shrink-0" />}
                   </div>
@@ -488,8 +526,12 @@ export default function RemappingBooking() {
         return (
           <div className="grid grid-cols-1 gap-3">
             {([
-              { value: 'workshop' as const, icon: <Wrench size={20} />, title: 'Workshop Visit', desc: `Bring your vehicle to us in ${BOOKING_CONFIG.workshopAddressDisplay}` },
-              { value: 'mobile'   as const, icon: <MapPin size={20} />, title: 'Mobile Booking',  desc: `We come to you - within ${BOOKING_CONFIG.maxServiceRadiusMiles} miles of ${BOOKING_CONFIG.workshopAddressDisplay}` },
+              { value: 'workshop' as const, icon: <Wrench size={20} />, title: 'Workshop Visit', desc: offerOn
+                ? `Bring your vehicle to us in Totnes: £${CHRISTMAS_OFFER.workshopPrice} Christmas price (normally £${CHRISTMAS_OFFER.normalWorkshopPrice})`
+                : `Bring your vehicle to us in ${BOOKING_CONFIG.workshopAddressDisplay}` },
+              { value: 'mobile'   as const, icon: <MapPin size={20} />, title: 'Mobile Booking',  desc: offerOn
+                ? `We come to you: £${CHRISTMAS_OFFER.mobilePrice} within ${CHRISTMAS_OFFER.mobileRadiusMiles} miles of Totnes. Further out (up to ${BOOKING_CONFIG.maxServiceRadiusMiles} miles) it's the usual £${CHRISTMAS_OFFER.normalMobilePrice}, and we'll confirm when we call`
+                : `We come to you - within ${BOOKING_CONFIG.maxServiceRadiusMiles} miles of ${BOOKING_CONFIG.workshopAddressDisplay}` },
             ]).map(({ value, icon, title, desc }) => {
               const sel = form.bookingType === value;
               return (
@@ -742,9 +784,12 @@ export default function RemappingBooking() {
                   { l: 'Type',    v: form.bookingType === 'mobile' ? '🚗 Mobile' : '🏪 Workshop' },
                   { l: 'Vehicle', v: `${form.vehicleMakeModel} (${form.vehicleRegistration})` },
                   ...(form.bookingType === 'mobile' ? [{ l: 'Address', v: buildAddress(form) }] : []),
+                  ...(offerOn ? [{ l: 'Offer', v: form.bookingType === 'mobile'
+                    ? `Christmas price (mobile within ${CHRISTMAS_OFFER.mobileRadiusMiles} miles of Totnes)`
+                    : 'Christmas price' }] : []),
                   ...(selectedDate && isWeekendDate(selectedDate) ? [{ l: 'Weekend', v: `+£${BOOKING_CONFIG.weekendSurchargePounds}` }] : []),
-                  ...(formatPrice(form.serviceType, form.bookingType, form.selectedOptions, selectedDate)
-                    ? [{ l: 'Est. total', v: formatPrice(form.serviceType, form.bookingType, form.selectedOptions, selectedDate)! }]
+                  ...(priceText
+                    ? [{ l: 'Est. total', v: priceText! }]
                     : []),
                 ].map(({ l, v }) => (
                   <div key={l} className="flex gap-3 py-2 border-b border-white/5 last:border-0">
@@ -805,6 +850,11 @@ export default function RemappingBooking() {
                 ? <><Loader2 size={16} className="animate-spin" /> Taking you to secure payment…</>
                 : <><Zap size={16} /> Pay £50 deposit securely</>}
             </button>
+            {offerOn && (
+              <p className="text-[#FF7A00] text-xs font-bold text-center mt-3">
+                Christmas offer ends {CHRISTMAS_OFFER.endsDisplay}
+              </p>
+            )}
 
             <p className="text-white/20 text-[10px] text-center mt-3 leading-relaxed">
               Secure payment via Stripe - Apple Pay, Google Pay and all major cards. Your slot is confirmed once payment is complete.
@@ -848,6 +898,17 @@ export default function RemappingBooking() {
           className="inline-flex items-center gap-2 text-white/30 hover:text-[#FF7A00] transition-colors text-sm font-medium mb-6">
           <ArrowLeft size={14} /> Back to Remapping
         </Link>
+
+        {offer && (
+          <div className="flex items-start gap-3 rounded-2xl border border-[#FF7A00]/30 bg-[#FF7A00]/[0.07] px-4 py-3 mb-4">
+            <Gift size={18} className="text-[#FF7A00] shrink-0 mt-0.5" />
+            <p className="text-white/75 text-sm leading-snug">
+              <span className="text-white font-bold">Christmas offer:</span> Stage 1 £{CHRISTMAS_OFFER.workshopPrice} at
+              our Totnes workshop, or £{CHRISTMAS_OFFER.mobilePrice} mobile within {CHRISTMAS_OFFER.mobileRadiusMiles} miles.{' '}
+              <span className="text-[#FF7A00] font-bold">Ends {CHRISTMAS_OFFER.endsDisplay}.</span>
+            </p>
+          </div>
+        )}
 
         {/* ── Card shell ─────────────────────────────────────────────────────── */}
         <div className="rounded-3xl bg-[#1A1D22] border border-white/5 overflow-hidden shadow-2xl">
@@ -901,11 +962,11 @@ export default function RemappingBooking() {
           {currentCard !== 'service' && currentCard !== 'location' && currentCard !== 'time' && currentCard !== 'payment' && (
             <div className="px-5 sm:px-7 py-5 flex items-center justify-between gap-3 border-t border-white/[0.04] mt-4">
               {/* Price estimate (visible once service + type are chosen) */}
-              {formatPrice(form.serviceType, form.bookingType, form.selectedOptions, selectedDate) && (
+              {priceText && (
                 <div className="flex items-center gap-1.5">
                   <span className="text-white/25 text-[10px]">Est.</span>
                   <span className="text-white font-black text-sm">
-                    {formatPrice(form.serviceType, form.bookingType, form.selectedOptions, selectedDate)}
+                    {priceText}
                   </span>
                 </div>
               )}

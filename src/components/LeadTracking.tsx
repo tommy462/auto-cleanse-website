@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { trackCall, trackEvent } from '../lib/tracking';
+import { trackCall, trackEvent, trackWhatsApp } from '../lib/tracking';
 import { clarityEvent } from '../lib/consent';
 
 // Renders nothing. Attaches a single delegated click listener so any phone
@@ -20,12 +20,11 @@ export default function LeadTracking() {
         }
       } else if (href.startsWith('tel:')) {
         trackCall({ link_url: href, page_path: window.location.pathname });
-      } else {
-        trackEvent('contact_click', {
-          method: href.startsWith('sms:') ? 'sms' : 'whatsapp',
-          page_path: window.location.pathname,
-        });
+      } else if (href.startsWith('sms:')) {
+        trackEvent('contact_click', { method: 'sms', page_path: window.location.pathname });
         clarityEvent('whatsapp_click', true);
+      } else {
+        trackWhatsApp({ page_path: window.location.pathname });
       }
     };
     document.addEventListener('click', handler);

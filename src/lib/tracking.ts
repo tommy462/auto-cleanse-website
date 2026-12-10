@@ -6,6 +6,8 @@ import {
   GOOGLE_ADS_ID,
   LEAD_CONVERSION_LABEL,
   CALL_CONVERSION_LABEL,
+  WHATSAPP_CONVERSION_LABEL,
+  BOOKING_CONVERSION_LABEL,
 } from '../config/leads';
 import { attributionFields } from './attribution';
 import { clarityEvent } from './consent';
@@ -73,4 +75,30 @@ export function trackCall(params: Params = {}) {
     });
   }
   clarityEvent('phone_click', true);
+}
+
+// Fire when a visitor taps a WhatsApp link.
+export function trackWhatsApp(params: Params = {}) {
+  trackEvent('contact_click', { method: 'whatsapp', ...params });
+  if (WHATSAPP_CONVERSION_LABEL) {
+    gtag('event', 'conversion', {
+      send_to: `${GOOGLE_ADS_ID}/${WHATSAPP_CONVERSION_LABEL}`,
+      ...params,
+    });
+  }
+  clarityEvent('whatsapp_click', true);
+}
+
+// Fire when the remap booking form is submitted (deposit button pressed,
+// before the Stripe payment page). `value` is the deposit in pounds.
+export function trackBookingSubmit(params: Params & { value: number }) {
+  trackEvent('begin_checkout', { currency: 'GBP', ...params });
+  if (BOOKING_CONVERSION_LABEL) {
+    gtag('event', 'conversion', {
+      send_to: `${GOOGLE_ADS_ID}/${BOOKING_CONVERSION_LABEL}`,
+      currency: 'GBP',
+      ...params,
+    });
+  }
+  clarityEvent('booking_submitted', true);
 }
