@@ -76,12 +76,7 @@ const About = () => {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema({
         "description": "Devon-based DPF cleaning and ECU remapping specialists. Operating from Totnes, serving trade garages, fleet operators and individual vehicle owners across Devon and the UK.",
         "areaServed": { "@type": "AdministrativeArea", "name": "Devon" },
-        "foundingDate": "2024",
-        "sameAs": [
-          "https://www.facebook.com/profile.php?id=61573744325360",
-          "https://www.instagram.com/auto_cleansedpf/",
-          "https://www.linkedin.com/in/alex-rabone-102786158/"
-        ]
+        "foundingDate": "2024"
       })) }} />
       {/* Background ambient light */}
       <div className="absolute top-0 right-1/4 w-[800px] h-[800px] bg-[#FF7A00]/5 blur-[150px] rounded-[100%] pointer-events-none"></div>

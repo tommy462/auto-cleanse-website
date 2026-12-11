@@ -52,7 +52,7 @@ We ask for two things: the filter packaged securely, and any excess fluids drain
 
 1. **Fill in the online form** on our postal DPF cleaning page. It gives you a job reference in the format AC-P-xxxxx.
 2. **Put the job reference inside the parcel** and seal the box, so we can match the filter to your booking.
-3. **Book the courier yourself** through Parcel2Go, using the link the same page shows once your form is sent. The courier price depends on the packed weight, the box size and the service you choose. Send it to: Auto-Cleanse, The Old Barn Industrial Estate, Webbers Yard, Totnes, Devon, TQ9 6JY.
+3. **Book the courier yourself** through Parcel2Go, using the link the same page shows once your form is sent. The courier price depends on the packed weight, the box size and the service you choose. Send it to: Auto-Cleanse, The Old Barn Industrial Estate, Webbers Yard Estate, Dartington, Totnes, Devon, TQ9 6JY.
 4. **We notify you when it arrives.**
 5. **We inspect, clean and flow test the filter.** Inspection comes first: a cracked, melted or collapsed substrate may not be recoverable, and if that is what we find, we say so. Our guide to [what happens during an off-vehicle DPF clean](/blog/what-happens-during-off-vehicle-dpf-cleaning) shows each stage.
 6. **We send the invoice once cleaning is complete.**

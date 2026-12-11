@@ -16,20 +16,22 @@ export const BUSINESS = {
   url: 'https://www.auto-cleanse.co.uk',
   logo: 'https://www.auto-cleanse.co.uk/autocleanse-text-logo.png',
   image: 'https://www.auto-cleanse.co.uk/og-image.jpg',
-  streetAddress: 'The Old Barn Industrial Estate, Webbers Yard',
+  streetAddress: 'The Old Barn Industrial Estate, Webbers Yard Estate, Dartington',
   addressLocality: 'Totnes',
   addressRegion: 'Devon',
   postalCode: 'TQ9 6JY',
   addressCountry: 'GB',
-  latitude: '50.4316',
-  longitude: '-3.6844',
+  latitude: '50.4448',
+  longitude: '-3.7114',
   priceRange: '££',
-  // Official profiles already used across the site. LinkedIn is the owner's
-  // personal profile (flagged for owner review - swap for a company page if made).
+  // Official profiles. The address above matches Google Business Profile word for
+  // word (Tom, 11 Dec 2026); keep every listing the same. LinkedIn is the owner's
+  // personal profile until the company page exists, then swap it in here.
   sameAs: [
-    'https://www.facebook.com/profile.php?id=61573744325360',
+    'https://www.facebook.com/autocleansedpf',
     'https://www.instagram.com/auto_cleansedpf/',
     'https://www.youtube.com/@Auto-Cleanse',
+    'https://www.tiktok.com/@auto_cleanse',
     'https://www.linkedin.com/in/alex-rabone-102786158/',
   ] as string[],
 };

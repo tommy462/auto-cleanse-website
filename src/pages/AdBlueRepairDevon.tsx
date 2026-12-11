@@ -88,13 +88,13 @@ const schema = {
       email: 'info@auto-cleanse.co.uk',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'The Old Barn Industrial Estate, Webbers Yard',
+        streetAddress: 'The Old Barn Industrial Estate, Webbers Yard Estate, Dartington',
         addressLocality: 'Totnes',
         addressRegion: 'Devon',
         postalCode: 'TQ9 6JY',
         addressCountry: 'GB',
       },
-      geo: { '@type': 'GeoCoordinates', latitude: '50.4316', longitude: '-3.6844' },
+      geo: { '@type': 'GeoCoordinates', latitude: '50.4448', longitude: '-3.7114' },
       areaServed: { '@type': 'AdministrativeArea', name: 'Devon' },
       priceRange: '££',
     },
@@ -221,7 +221,7 @@ export default function AdBlueRepairDevon() {
               no-start.
             </p>
             <p>
-              We are based at The Old Barn Industrial Estate, Webbers Yard, Totnes. For mobile visits,
+              We are based at The Old Barn Industrial Estate, Webbers Yard Estate, Dartington, Totnes. For mobile visits,
               tell us your location when you call and we will confirm availability and timing.
             </p>
           </InfoSection>

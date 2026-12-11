@@ -56,7 +56,7 @@ const Contact = () => {
   }, { scope: container });
 
   const socialLinks = [
-    { Icon: Facebook, href: 'https://www.facebook.com/profile.php?id=61573744325360', name: 'Facebook' },
+    { Icon: Facebook, href: 'https://www.facebook.com/autocleansedpf', name: 'Facebook' },
     { Icon: Instagram, href: 'https://www.instagram.com/auto_cleansedpf/', name: 'Instagram' },
     { Icon: Youtube, href: 'https://www.youtube.com/@Auto-Cleanse', name: 'YouTube' },
   ];
@@ -75,7 +75,7 @@ const Contact = () => {
           "name": "Auto-Cleanse",
           "telephone": "+447823649190",
           "email": "info@auto-cleanse.co.uk",
-          "address": { "@type": "PostalAddress", "streetAddress": "The Old Barn Industrial Estate, Webbers Yard", "addressLocality": "Totnes", "addressRegion": "Devon", "postalCode": "TQ9 6JY", "addressCountry": "GB" },
+          "address": { "@type": "PostalAddress", "streetAddress": "The Old Barn Industrial Estate, Webbers Yard Estate, Dartington", "addressLocality": "Totnes", "addressRegion": "Devon", "postalCode": "TQ9 6JY", "addressCountry": "GB" },
           "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "17:00" }],
           "contactPoint": { "@type": "ContactPoint", "telephone": "+447823649190", "contactType": "customer service", "areaServed": "GB", "availableLanguage": "English" }
         }
@@ -142,7 +142,7 @@ const Contact = () => {
                     <p className="text-white/40 font-mono text-sm uppercase tracking-wider mb-1">Workshop</p>
                     <p className="text-lg font-bold text-white leading-snug">Auto-Cleanse</p>
                     <p className="text-white/60 text-sm mt-1 leading-relaxed">
-                      The Old Barn Industrial Estate, Webbers Yard,<br />Totnes, Devon, TQ9 6JY
+                      The Old Barn Industrial Estate, Webbers Yard Estate, Dartington, Totnes, Devon, TQ9 6JY
                     </p>
                   </div>
                 </div>

@@ -963,7 +963,7 @@ export default function VehiclePerformanceLookup() {
           "telephone": "+447823649190",
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "The Old Barn Industrial Estate, Webbers Yard",
+            "streetAddress": "The Old Barn Industrial Estate, Webbers Yard Estate, Dartington",
             "addressLocality": "Totnes",
             "addressRegion": "Devon",
             "postalCode": "TQ9 6JY",

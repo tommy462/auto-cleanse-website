@@ -651,7 +651,7 @@ export const REMAP_LOCATIONS: RemapLocation[] = [
       },
       {
         q: "Where is your Totnes workshop?",
-        a: "We're based at The Old Barn Industrial Estate, Webbers Yard, Totnes TQ9. We're easy to find with good parking on-site - just call ahead or book online to confirm your slot.",
+        a: "We're based at The Old Barn Industrial Estate, Webbers Yard Estate, Dartington, Totnes TQ9. We're easy to find with good parking on-site - just call ahead or book online to confirm your slot.",
       },
       {
         q: "Do you offer mobile remapping around Totnes?",

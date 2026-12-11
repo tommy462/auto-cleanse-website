@@ -10,7 +10,7 @@ import { LEGAL_PAGES } from '../data/legal';
 const Footer = () => {
   const { isNational } = useNationalPage();
   const socialLinks = [
-    { Icon: Facebook, href: 'https://www.facebook.com/profile.php?id=61573744325360', name: 'Facebook' },
+    { Icon: Facebook, href: 'https://www.facebook.com/autocleansedpf', name: 'Facebook' },
     { Icon: Instagram, href: 'https://www.instagram.com/auto_cleansedpf/', name: 'Instagram' },
     { Icon: Youtube, href: 'https://www.youtube.com/@Auto-Cleanse', name: 'YouTube' },
   ];
@@ -101,7 +101,7 @@ const Footer = () => {
             <address className="not-italic space-y-3 text-sm text-white/60 font-medium pt-2">
               <p className="flex items-start gap-3">
                 <MapPin size={16} className="text-[#FF7A00] shrink-0 mt-0.5" />
-                <span>AutoCleanse, The Old Barn Industrial Estate, Webbers Yard, Totnes, Devon, TQ9 6JY</span>
+                <span>Auto-Cleanse, The Old Barn Industrial Estate, Webbers Yard Estate, Dartington, Totnes, Devon, TQ9 6JY</span>
               </p>
               <p className="flex items-center gap-3">
                 <Phone size={16} className="text-[#FF7A00] shrink-0" />

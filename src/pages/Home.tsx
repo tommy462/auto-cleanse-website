@@ -224,7 +224,7 @@ const Home = () => {
               "logo": "https://www.auto-cleanse.co.uk/autocleanse-text-logo.png",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "The Old Barn Industrial Estate, Webbers Yard",
+                "streetAddress": "The Old Barn Industrial Estate, Webbers Yard Estate, Dartington",
                 "addressLocality": "Totnes",
                 "addressRegion": "Devon",
                 "postalCode": "TQ9 6JY",
@@ -232,8 +232,8 @@ const Home = () => {
               },
               "geo": {
                 "@type": "GeoCoordinates",
-                "latitude": "50.4316",
-                "longitude": "-3.6844"
+                "latitude": "50.4448",
+                "longitude": "-3.7114"
               },
               "areaServed": [
                 { "@type": "City", "name": "Totnes" },
@@ -329,9 +329,10 @@ const Home = () => {
               "currenciesAccepted": "GBP",
               "priceRange": "££",
               "sameAs": [
-                "https://www.facebook.com/profile.php?id=61573744325360",
+                "https://www.facebook.com/autocleansedpf",
                 "https://www.instagram.com/auto_cleansedpf/",
                 "https://www.youtube.com/@Auto-Cleanse",
+                "https://www.tiktok.com/@auto_cleanse",
                 "https://www.linkedin.com/in/alex-rabone-102786158/"
               ],
               "contactPoint": {

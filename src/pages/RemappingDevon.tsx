@@ -56,8 +56,8 @@ const RemappingDevon = () => {
         "url": "https://www.auto-cleanse.co.uk/remapping-devon",
         "telephone": "+447823649190",
         "email": "info@auto-cleanse.co.uk",
-        "address": { "@type": "PostalAddress", "streetAddress": "The Old Barn Industrial Estate, Webbers Yard", "addressLocality": "Totnes", "addressRegion": "Devon", "postalCode": "TQ9 6JY", "addressCountry": "GB" },
-        "geo": { "@type": "GeoCoordinates", "latitude": "50.4316", "longitude": "-3.6844" },
+        "address": { "@type": "PostalAddress", "streetAddress": "The Old Barn Industrial Estate, Webbers Yard Estate, Dartington", "addressLocality": "Totnes", "addressRegion": "Devon", "postalCode": "TQ9 6JY", "addressCountry": "GB" },
+        "geo": { "@type": "GeoCoordinates", "latitude": "50.4448", "longitude": "-3.7114" },
         "areaServed": [
           { "@type": "City", "name": "Exeter" }, { "@type": "City", "name": "Plymouth" },
           { "@type": "City", "name": "Torquay" }, { "@type": "City", "name": "Paignton" },
@@ -67,7 +67,7 @@ const RemappingDevon = () => {
         "serviceType": "ECU Remapping",
         "priceRange": "££",
         "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "17:00" }],
-        "sameAs": ["https://www.facebook.com/profile.php?id=61573744325360"]
+        "sameAs": ["https://www.facebook.com/autocleansedpf"]
       })}} />
 
       <div className="absolute top-0 right-1/4 w-[800px] h-[800px] bg-[#FF7A00]/5 blur-[150px] rounded-[100%] pointer-events-none"></div>

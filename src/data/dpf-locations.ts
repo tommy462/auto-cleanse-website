@@ -395,7 +395,7 @@ export const DPF_LOCATIONS: DpfLocation[] = [
     faqs: [
       {
         q: 'Where exactly is the workshop?',
-        a: 'The Old Barn Industrial Estate, Webbers Yard, Totnes TQ9 - easy to find with parking on site. Call 07823 649190 before setting out so we can be ready for your filter.',
+        a: 'The Old Barn Industrial Estate, Webbers Yard Estate, Dartington, Totnes TQ9 - easy to find with parking on site. Call 07823 649190 before setting out so we can be ready for your filter.',
       },
       {
         q: 'Do you collect from the villages?',
