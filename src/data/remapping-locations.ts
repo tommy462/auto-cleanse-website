@@ -123,6 +123,14 @@ export const REMAP_LOCATIONS: RemapLocation[] = [
         q: "Do you cover Saltash and the Cornwall border areas?",
         a: "Yes - our mobile remapping service covers Saltash and areas just across the Tamar. If you're unsure whether we cover your exact location, give us a call and we'll confirm.",
       },
+      {
+        q: "How much does an ECU remap cost in Plymouth?",
+        a: "Stage 1 is £250 at our Totnes workshop or £270 for a mobile visit at your home or work in Plymouth, with the health check and diagnostics before and after included. A £50 deposit secures your slot and the balance is due on the day. Stage 2 and custom maps are quoted once we know the vehicle.",
+      },
+      {
+        q: "What happens if the health check finds a fault on my vehicle?",
+        a: "Every remap starts with a diagnostic health check, included in the Stage 1 price, and we only go ahead on a healthy engine. If the check finds a DPF, EGR or AdBlue fault, we quote to repair that first, before the map goes on. Any other fault, such as a boost leak or a fuelling problem, should also be put right before a remap rather than mapped around.",
+      },
     ],
     relatedSlugs: [
       "ecu-remapping-ivybridge",
@@ -170,6 +178,14 @@ export const REMAP_LOCATIONS: RemapLocation[] = [
       {
         q: "Do you cover Exmouth and Topsham?",
         a: "Yes - Exmouth, Topsham, Cranbrook and the wider East Devon area are all within our mobile service coverage. We regularly visit customers across these areas.",
+      },
+      {
+        q: "How much does an ECU remap cost in Exeter?",
+        a: "Stage 1 is £250 at our Totnes workshop or £270 for a mobile visit at your home or work in Exeter. The health check and diagnostics before and after are included in that price. A £50 deposit secures your slot and the balance is due on the day. Stage 2 and custom maps are quoted once we know the vehicle.",
+      },
+      {
+        q: "What if the health check before the remap finds a fault?",
+        a: "The diagnostic health check comes first and is included in the Stage 1 price, and we only go ahead on a healthy engine. If it finds a DPF, EGR or AdBlue fault, we quote to repair that first, before the map goes on. Any other fault, such as a boost leak or a fuelling problem, should also be put right before a remap rather than mapped around.",
       },
       {
         q: "Will a remap affect my car's warranty?",
@@ -1729,6 +1745,14 @@ export const REMAP_LOCATIONS: RemapLocation[] = [
       {
         q: "Do you cover the coastal villages past Barnstaple?",
         a: "Yes, we happily travel out to Braunton, Ilfracombe, and the surrounding coastal stretches.",
+      },
+      {
+        q: "How much does a mobile remap cost in Barnstaple?",
+        a: "Stage 1 is £270 for a mobile visit at your home or work in Barnstaple, or £250 if you bring the vehicle to our Totnes workshop. The health check and diagnostics before and after are included. A £50 deposit secures your slot and the balance is due on the day. Stage 2 and custom maps are quoted once we know the vehicle.",
+      },
+      {
+        q: "What if the health check shows a fault before the remap?",
+        a: "We only go ahead on a healthy engine, which is why every remap starts with a diagnostic health check, included in the Stage 1 price. If the check finds a DPF, EGR or AdBlue fault, we quote to repair that first, before the map goes on. Any other fault, such as a boost leak or a fuelling problem, should also be put right before a remap rather than mapped around.",
       },
     ],
     relatedSlugs: [
